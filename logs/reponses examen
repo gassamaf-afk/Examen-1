@@ -1,0 +1,79 @@
+Exercice 3 
+
+Erreur principal dans run_fail.log
+
+$ grep "ERROR" run_fail.log
+2026-01-16 19:20:35 ERROR [validation] Missing required field: postalCode
+2026-01-16 19:20:41 ERROR [psp] PSP timeout after 30s endpoint=/pay/init
+2026-01-16 19:21:12 ERROR [psp] Payment failed: HTTP_504 Gateway Timeout
+
+Nombre d’occurrences
+
+$ wc -l run_fail.log
+24 run_fail.log
+
+Vérifier si présente dans run_ok.log
+
+
+
+
+
+Exercice 4 
+
+$ diff run_fail.log run_ok.log
+1,2c1,4
+< 2026-01-16 19:20:10 INFO  [runner] Start test run: RUN_ID=20260116_192010 ENV=staging BROWSER=chrome
+< 2026-01-16 19:20:11 INFO  [suite] Suite=Checkout_Payment_Regression TotalTests=10
+---
+> 2026-01-16 19:12:01 INFO  [runner] Start test run: RUN_ID=20260116_191201 ENV=staging BROWSER=chrome
+> 2026-01-16 19:12:02 INFO  [config] BaseURL=https://staging.shop.example.com
+> 2026-01-16 19:12:02 INFO  [config] User=qa_user_01 Locale=fr_FR Currency=EUR
+> 2026-01-16 19:12:03 INFO  [suite] Suite=Checkout_Payment_Regression TotalTests=10
+4,7c6,15
+< 2026-01-16 19:20:12 PASS  [TC001] Login valid user
+< 2026-01-16 19:20:15 PASS  [TC002] Add product to cart SKU=LCST-SHOES-003
+< 2026-01-16 19:20:20 PASS  [TC003] Apply promo code CODE=WINTER5
+< 2026-01-16 19:20:28 PASS  [TC004] Choose delivery method Express
+---
+> 2026-01-16 19:12:04 PASS  [TC001] Login valid user
+> 2026-01-16 19:12:07 PASS  [TC002] Add product to cart SKU=LCST-TSHIRT-001
+> 2026-01-16 19:12:12 PASS  [TC003] Apply promo code CODE=WELCOME10
+> 2026-01-16 19:12:17 PASS  [TC004] Choose delivery method Standard
+> 2026-01-16 19:12:22 PASS  [TC005] Address validation OK
+> 2026-01-16 19:12:28 PASS  [TC006] Payment method VISA (mock PSP)
+> 2026-01-16 19:12:34 PASS  [TC007] 3DS challenge simulated SUCCESS
+> 2026-01-16 19:12:41 PASS  [TC008] Order confirmation displayed ORDER_ID=ORD-981273
+> 2026-01-16 19:12:44 PASS  [TC009] Email confirmation triggered EMAIL_QUEUE_ID=EML-33421
+> 2026-01-16 19:12:47 PASS  [TC010] SAP export status OK DOC_ID=SAP-777100
+9,24c17,18
+< 2026-01-16 19:20:35 FAIL  [TC005] Address validation KO
+< 2026-01-16 19:20:35 ERROR [validation] Missing required field: postalCode
+< 2026-01-16 19:20:35 DEBUG [payload] {"country":"FR","city":"Paris","street":"5 Rue de Test","postalCode":""}
+<
+< 2026-01-16 19:20:41 FAIL  [TC006] Payment method VISA
+< 2026-01-16 19:20:41 ERROR [psp] PSP timeout after 30s endpoint=/pay/init
+< 2026-01-16 19:20:41 WARN  [retry] Retrying payment attempt 1/2
+< 2026-01-16 19:21:12 ERROR [psp] Payment failed: HTTP_504 Gateway Timeout
+<
+< 2026-01-16 19:21:13 SKIP  [TC007] 3DS challenge simulated (blocked by payment failure)
+< 2026-01-16 19:21:13 SKIP  [TC008] Order confirmation displayed
+< 2026-01-16 19:21:13 SKIP  [TC009] Email confirmation triggered
+< 2026-01-16 19:21:13 SKIP  [TC010] SAP export status OK
+<
+< 2026-01-16 19:21:14 INFO  [summary] PASSED=4 FAILED=2 SKIPPED=4 Duration=64s
+< 2026-01-16 19:21:14 INFO  [runner] End test run: RUN_ID=20260116_192010 STATUS=FAILED
+---
+> 2026-01-16 19:12:48 INFO  [summary] PASSED=10 FAILED=0 SKIPPED=0 Duration=47s
+> 2026-01-16 19:12:48 INFO  [runner] End test run: RUN_ID=20260116_191201 STATUS=SUCCESS
+
+
+Exercice 5 synthèse QA 
+
+type de bug > critique et bloquant 
+Impact bloque la validation du paiement
+Régression Oui 
+
+
+Reco QA
+Config PSP, 
+

@@ -1,0 +1,9 @@
+DEBUG cache refreshed
+DEBUG cache refreshed
+DEBUG cache refreshed
+INFO  temp session created id=tmp-111
+DEBUG cache refreshed
+WARN  temp file not found: /tmp/session-abc
+DEBUG cache refreshed
+INFO  temp session created id=tmp-112
+DEBUG cache refreshed

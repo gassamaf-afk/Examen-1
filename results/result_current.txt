@@ -1,0 +1,17 @@
+RUN_ID: 20260116_192010
+ENV: staging
+SUITE: Checkout_Payment_Regression
+
+TOTAL: 10
+PASSED: 4
+FAILED: 2
+SKIPPED: 4
+
+FAILED_TESTS:
+- TC005 Address validation KO (postalCode empty)
+- TC006 Payment VISA timeout (HTTP_504)
+
+ARTIFACTS:
+- screenshot_TC005.png
+- screenshot_TC006.png
+- har_payment_timeout.har

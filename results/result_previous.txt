@@ -1,0 +1,14 @@
+RUN_ID: 20260115_182200
+ENV: staging
+SUITE: Checkout_Payment_Regression
+
+TOTAL: 10
+PASSED: 10
+FAILED: 0
+SKIPPED: 0
+
+FAILED_TESTS:
+- None
+
+ARTIFACTS:
+- report.html

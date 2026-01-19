@@ -1,0 +1,18 @@
+2026-01-16 19:12:01 INFO  [runner] Start test run: RUN_ID=20260116_191201 ENV=staging BROWSER=chrome
+2026-01-16 19:12:02 INFO  [config] BaseURL=https://staging.shop.example.com
+2026-01-16 19:12:02 INFO  [config] User=qa_user_01 Locale=fr_FR Currency=EUR
+2026-01-16 19:12:03 INFO  [suite] Suite=Checkout_Payment_Regression TotalTests=10
+
+2026-01-16 19:12:04 PASS  [TC001] Login valid user
+2026-01-16 19:12:07 PASS  [TC002] Add product to cart SKU=LCST-TSHIRT-001
+2026-01-16 19:12:12 PASS  [TC003] Apply promo code CODE=WELCOME10
+2026-01-16 19:12:17 PASS  [TC004] Choose delivery method Standard
+2026-01-16 19:12:22 PASS  [TC005] Address validation OK
+2026-01-16 19:12:28 PASS  [TC006] Payment method VISA (mock PSP)
+2026-01-16 19:12:34 PASS  [TC007] 3DS challenge simulated SUCCESS
+2026-01-16 19:12:41 PASS  [TC008] Order confirmation displayed ORDER_ID=ORD-981273
+2026-01-16 19:12:44 PASS  [TC009] Email confirmation triggered EMAIL_QUEUE_ID=EML-33421
+2026-01-16 19:12:47 PASS  [TC010] SAP export status OK DOC_ID=SAP-777100
+
+2026-01-16 19:12:48 INFO  [summary] PASSED=10 FAILED=0 SKIPPED=0 Duration=47s
+2026-01-16 19:12:48 INFO  [runner] End test run: RUN_ID=20260116_191201 STATUS=SUCCESS
